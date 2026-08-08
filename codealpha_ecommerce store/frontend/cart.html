@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Your Cart — Belmore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" />
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<a href="#cartRoot" class="skip-link">Skip to content</a>
+
+<div class="page-loader" id="pageLoader">
+  <div class="loader-inner">
+    <div class="loader-mark">BELMORE<span>.</span></div>
+    <div class="loader-line"></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="section-head" style="padding-top: 48px; margin-bottom: 20px;">
+    <div>
+      <span class="eyebrow">Step 1 of 2</span>
+      <h2>Your Cart</h2>
+    </div>
+  </div>
+  <div class="checkout-steps">
+    <div class="checkout-step current"><span class="dot">1</span>Cart</div>
+    <div class="checkout-step-sep"></div>
+    <div class="checkout-step"><span class="dot">2</span>Shipping &amp; Payment</div>
+    <div class="checkout-step-sep"></div>
+    <div class="checkout-step"><span class="dot">3</span>Confirmation</div>
+  </div>
+  <div id="cartRoot" tabindex="-1">
+    <div class="center-msg">Loading your cart…</div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/chrome.js"></script>
+<script src="/js/motion.js"></script>
+<script src="/js/cart.js"></script>
+</body>
+</html>
