@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Corkboard — a small, honest feed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- AUTH GATE -->
+<div id="auth-screen" class="auth-screen">
+  <div class="auth-card">
+    <div class="pin" aria-hidden="true"></div>
+    <h1 class="brand">Corkboard<span class="brand-dot">.</span></h1>
+    <p class="tagline">Pin a thought. Follow the boards you like.</p>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-tab="login">Log in</button>
+      <button class="auth-tab" data-tab="register">Sign up</button>
+    </div>
+
+    <form id="login-form" class="auth-form">
+      <label>Username
+        <input type="text" id="login-username" autocomplete="username" required />
+      </label>
+      <label>Password
+        <input type="password" id="login-password" autocomplete="current-password" required />
+      </label>
+      <p class="form-error" id="login-error"></p>
+      <button type="submit" class="btn btn-primary">Log in</button>
+    </form>
+
+    <form id="register-form" class="auth-form hidden">
+      <label>Username
+        <input type="text" id="register-username" placeholder="3-20 chars, letters/numbers/_" required />
+      </label>
+      <label>Email
+        <input type="email" id="register-email" required />
+      </label>
+      <label>Password
+        <input type="password" id="register-password" placeholder="At least 6 characters" required />
+      </label>
+      <p class="form-error" id="register-error"></p>
+      <button type="submit" class="btn btn-primary">Create account</button>
+    </form>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" class="app hidden">
+  <header class="topbar">
+    <a href="#feed" class="brand brand-small">Corkboard<span class="brand-dot">.</span></a>
+    <nav class="topnav">
+      <a href="#feed" data-route="feed">Feed</a>
+      <a href="#discover" data-route="discover">Discover</a>
+      <a href="#profile" id="nav-profile" data-route="profile">My board</a>
+    </nav>
+    <button id="logout-btn" class="btn btn-ghost">Log out</button>
+  </header>
+
+  <main class="main">
+
+    <!-- FEED -->
+    <section id="view-feed" class="view">
+      <form id="composer" class="composer">
+        <div class="avatar" id="composer-avatar"></div>
+        <div class="composer-body">
+          <textarea id="composer-input" maxlength="500" placeholder="Pin something to the board..." rows="2"></textarea>
+          <div class="composer-row">
+            <span class="char-count" id="composer-count">500</span>
+            <button type="submit" class="btn btn-primary">Pin it</button>
+          </div>
+        </div>
+      </form>
+      <div id="feed-list" class="card-grid"></div>
+      <p id="feed-empty" class="empty-state hidden">Nothing pinned yet. Follow a few boards or write the first note.</p>
+    </section>
+
+    <!-- DISCOVER -->
+    <section id="view-discover" class="view hidden">
+      <h2 class="section-title">Boards to discover</h2>
+      <div id="discover-list" class="people-grid"></div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="view-profile" class="view hidden">
+      <div class="profile-header">
+        <div class="avatar avatar-lg" id="profile-avatar"></div>
+        <div class="profile-info">
+          <h2 id="profile-username" class="profile-username"></h2>
+          <p id="profile-bio" class="profile-bio"></p>
+          <div class="profile-stats">
+            <span><strong id="stat-posts">0</strong> pins</span>
+            <span><strong id="stat-followers">0</strong> followers</span>
+            <span><strong id="stat-following">0</strong> following</span>
+          </div>
+        </div>
+        <button id="profile-follow-btn" class="btn btn-primary hidden">Follow</button>
+        <button id="profile-edit-btn" class="btn btn-ghost hidden">Edit bio</button>
+      </div>
+
+      <form id="bio-form" class="bio-form hidden">
+        <textarea id="bio-input" maxlength="280" rows="2" placeholder="Say something about your board..."></textarea>
+        <div class="composer-row">
+          <button type="button" id="bio-cancel" class="btn btn-ghost">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+
+      <div id="profile-list" class="card-grid"></div>
+    </section>
+
+  </main>
+</div>
+
+<!-- COMMENTS MODAL -->
+<div id="comments-modal" class="modal hidden">
+  <div class="modal-backdrop" id="modal-backdrop"></div>
+  <div class="modal-panel">
+    <button class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+    <div id="modal-post"></div>
+    <div id="modal-comments" class="comments-list"></div>
+    <form id="comment-form" class="comment-form">
+      <input type="text" id="comment-input" maxlength="300" placeholder="Add a comment..." />
+      <button type="submit" class="btn btn-primary btn-sm">Send</button>
+    </form>
+  </div>
+</div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>
